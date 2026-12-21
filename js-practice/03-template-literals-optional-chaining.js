@@ -19,7 +19,7 @@ function describeContact(contact) {
 // 2. Loop over all contacts and log describeContact for each. Nothing should crash.
 
 for (const contact of contacts) {
-    console.log(getZip(contact));
+    console.log(describeContact(contact));
 }
 
 // 3. Write getFirstTag(contact) that returns the first tag or "no tags",
@@ -27,6 +27,9 @@ for (const contact of contacts) {
 
 function getFirstTag(contact) {
     return contact.tags?.[0] ?? "no tags";
+}
+for (const contact of contacts) {
+    console.log(getFirstTag(contact));
 }
 
 // 4. Write getZip(contact) that returns the zip code or "N/A".
@@ -50,6 +53,8 @@ console.log(card);
 // 6. Alan has visits: 0. Write one line using || and one using ?? to default
 //    visits to 5, log both, and write a comment explaining the difference.
 
+// || (Logical OR) replaces any falsy value (0, "", false, null, undefined), so 0 visits became 5.
+// ?? (Nullish Coalescing) only replaces null or undefined, so the real value 0 is kept.
 const visits1 = contacts[3].visits || 5;
 const visits2 = contacts[3].visits ?? 5;
 console.log(visits1);  
